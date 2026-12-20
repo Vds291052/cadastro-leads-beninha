@@ -9,6 +9,10 @@ Projeto fullstack de estudo e portfólio de **Vanessa Silva**, construído com a
 - Atualiza dados e etapa de um lead
 - Exclui um lead
 - Guarda tudo em banco de dados, então os registros continuam lá ao fechar e abrir de novo
+- **Alerta de parto chegando:** mamães com parto previsto nos próximos 30 dias aparecem no topo, da data mais perto para a mais longe, com selo colorido por urgência (vermelho até 7 dias, âmbar até 15, rosa até 30); data que acabou de passar pede conferência se o bebê já nasceu
+- **Página de captação geral:** formulário para todos os benefícios (salário-maternidade, BPC/LOAS, aposentadoria, restituição INSS acima do teto e outro), com nome e WhatsApp obrigatórios e consentimento para contato; data do parto só no salário-maternidade. Quem preenche cai no banco como lead Novo, com origem `captacao`
+- **Botão de WhatsApp em cada lead:** abre a conversa no número cadastrado já com mensagem de apresentação pronta para revisar
+- **Versão pública da captação:** página aberta na internet (`captacao-publica/index.html`) publicada na Vercel, gravando em banco PostgreSQL (Supabase) numa tabela privada de leads em que o visitante só consegue inserir — ninguém de fora lê os dados
 
 ## Etapa por etapa
 
@@ -36,7 +40,11 @@ O banco é **SQLite**, da família SQL, com a tabela `leads` definida em `server
 
 > O arquivo do banco com dados reais **não** está neste repositório. Aqui fica só o código e a estrutura da tabela.
 
-### 5. Como rodar
+### 5. A versão pública — captação na internet
+
+O projeto de estudo roda no ambiente da Beninha, mas a página de captação ganhou uma versão pública de verdade: um HTML único (`captacao-publica/index.html`) publicado na **Vercel**, que envia o formulário para um banco **PostgreSQL no Supabase**. A tabela de leads é privada: a chave pública (publishable) que aparece no código só permite **inserir** um novo lead pela função `submit_lead` — ler, alterar ou apagar dados de fora não é possível. É a mesma arquitetura das etapas anteriores, trocando o SQLite local pelo PostgreSQL na nuvem: tela → API → backend → banco.
+
+### 6. Como rodar
 
 Este código foi construído no ambiente da Beninha (Muse), que fornece o SDK de ações (`@hatch/space-sdk`) ligando front-end, API e banco. Para estudar, leia nesta ordem:
 
@@ -45,7 +53,7 @@ Este código foi construído no ambiente da Beninha (Muse), que fornece o SDK de
 3. `client/src/api.ts` — a ponte da tela para o servidor
 4. `client/src/App.tsx` — a tela em React
 
-### 6. O que foi aprendido (lições 1 a 11)
+### 7. O que foi aprendido (lições 1 a 11)
 
 1. Front-end tem três peças: HTML monta, CSS veste, JavaScript movimenta
 2. Tags do HTML abrem e fecham, como caixinhas: `<h1>`, `<p>`, `<button>`
@@ -61,7 +69,7 @@ Este código foi construído no ambiente da Beninha (Muse), que fornece o SDK de
 
 ## Tecnologias
 
-TypeScript · React · SQLite · Drizzle ORM · Zod · Tailwind CSS
+TypeScript · React · SQLite · Drizzle ORM · Zod · Tailwind CSS · Vercel · PostgreSQL (Supabase)
 
 ## Autoria
 

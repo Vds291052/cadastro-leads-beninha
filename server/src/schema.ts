@@ -17,7 +17,14 @@ export const STAGES = [
   "perdido",
 ] as const;
 
-export const ORIGINS = ["anuncio", "instagram", "indicacao", "whatsapp", "outro"] as const;
+export const ORIGINS = [
+  "anuncio",
+  "instagram",
+  "indicacao",
+  "whatsapp",
+  "captacao",
+  "outro",
+] as const;
 
 export const leads = sqliteTable("leads", {
   id: integer("id").primaryKey({ autoIncrement: true }),
