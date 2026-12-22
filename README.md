@@ -74,3 +74,9 @@ TypeScript · React · SQLite · Drizzle ORM · Zod · Tailwind CSS · Vercel ·
 ## Autoria
 
 Projeto de estudo de Vanessa Silva, desenvolvido em parceria com a Beninha, sua assistente de IA, em dezembro de 2026.
+
+
+## Projetos irmãos neste repositório
+
+- `chat-beninha/` — Chat da Beninha em forma de app instalável (PWA): qualificação previdenciária uma pergunta por vez, captura com consentimento e agendamento de videochamada. Cópia limpa, sem segredos.
+- `painel-leads-beninha/` — Painel Leads da Beninha (PWA): login, busca, etapas, alerta de parto e notificações push. Cópia limpa, sem segredos nem dados de leads.

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#8a3b4f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Leads da Beninha">
+<title>Leads da Beninha</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#fff5f7;color:#33272b}
+main{max-width:640px;margin:0 auto;padding:20px 16px 56px}
+header{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+header img{width:54px;height:54px;border-radius:16px;object-fit:cover}
+h1{font-size:24px;margin:0;color:#8a3b4f}h2{font-size:18px;color:#8a3b4f;margin:22px 0 10px}
+.sub{color:#7a666d;font-size:14px;margin:2px 0 0}
+.card{background:#fff;border:1px solid #f3d7de;border-radius:20px;padding:20px 18px;box-shadow:0 10px 28px rgba(160,80,100,.10)}
+label{display:block;font-weight:650;margin:16px 0 7px}
+input,select{width:100%;padding:14px;border:1px solid #ddb7c1;border-radius:13px;font-size:16px;background:#fff}
+button{border:0;border-radius:999px;padding:15px 18px;font-size:16px;font-weight:750;cursor:pointer}
+.btn{width:100%;margin-top:20px;background:#b85c43;color:#fff}
+.btn2{width:100%;margin-top:10px;background:#fff;color:#8a3b4f;border:1.5px solid #ddb7c1}
+button:disabled{opacity:.6}.hidden{display:none!important}
+.erro{color:#a11d33;font-weight:650}.ok{color:#1c6b3a;font-weight:650}
+.small{font-size:13px;color:#7a666d;line-height:1.5}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.toolbar{display:flex;gap:10px;margin:14px 0}.toolbar input{flex:2}.toolbar select{flex:1}
+.lead{background:#fff;border:1px solid #f3d7de;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 6px 18px rgba(160,80,100,.08)}
+.lead h3{margin:0 0 4px;font-size:18px}
+.meta{color:#5b4a50;font-size:14px;line-height:1.55}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:750;margin:2px 4px 2px 0}
+.b-benefit{background:#fbe3ea;color:#8a3b4f}
+.b-alert{background:#fde8e0;color:#a13d1d}
+.b-urgent{background:#fbd9d9;color:#8f1d2c}
+.b-soon{background:#fdf0d3;color:#7a5410}
+.lead .actions{display:flex;gap:10px;margin-top:12px;align-items:center}
+.lead select{flex:1;padding:12px}
+.wa{flex:1;text-align:center;background:#1faa55;color:#fff;text-decoration:none;border-radius:999px;padding:13px 10px;font-weight:750}
+.top-actions{display:flex;gap:10px;margin-top:14px}
+.top-actions button{flex:1;background:#fff;border:1.5px solid #ddb7c1;color:#8a3b4f;padding:12px}
+.count{font-weight:750;color:#8a3b4f}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img src="icons/icon-192.png" alt="Beninha">
+<div><h1>Leads da Beninha 🐱🎀</h1><p class="sub">Painel privado da Dra. Vanessa</p></div>
+</header>
+
+<section class="card" id="loginBox">
+<p class="small">Entre com o seu e-mail para ver os leads da captação. Só a sua conta consegue abrir esta lista.</p>
+<form id="loginForm">
+<label for="email">Seu e-mail</label>
+<input id="email" type="email" autocomplete="username" required value="vanessa.vavane@gmail.com">
+<label for="senha">Sua senha</label>
+<input id="senha" type="password" autocomplete="current-password" required minlength="6" placeholder="Sua senha">
+<p class="erro hidden" id="loginErro"></p>
+<p class="ok hidden" id="loginOk"></p>
+<button class="btn" id="btnEntrar" type="submit">Entrar</button>
+<button class="btn2" id="btnPrimeiro" type="button">Primeiro acesso: criar minha senha</button>
+<button class="btn2" id="btnEsqueci" type="button">Esqueci minha senha</button>
+<p class="small">No primeiro acesso, crie uma senha e confirme pelo e-mail que chegar para você. Depois é só entrar.</p>
+</form>
+</section>
+
+<section id="panel" class="hidden">
+<div class="top-actions">
+<button id="btnInstall" class="hidden" type="button">📲 Instalar no celular</button>
+<button id="btnRefresh" type="button">↻ Atualizar</button>
+<button id="btnSair" type="button">Sair</button>
+</div>
+<p class="small hidden" id="installHint">Para instalar: toque nos três pontinhos do Chrome e em “Instalar app” ou “Adicionar à tela inicial”.</p>
+<button class="btn2" id="btnNotify" type="button">🔔 Ativar notificações de lead novo</button>
+<p class="small hidden" id="notifyMsg"></p>
+
+<h2>⏰ Parto chegando <span class="count" id="alertCount"></span></h2>
+<div id="alerts"><p class="small">Nenhum parto nos próximos 30 dias.</p></div>
+
+<h2>Leads da captação <span class="count" id="leadCount"></span></h2>
+<div class="toolbar">
+<input id="busca" type="search" placeholder="Buscar nome ou telefone">
+<select id="filtroEtapa">
+<option value="">Todas as etapas</option>
+<option value="novo">Novo</option>
+<option value="aguardando">Aguardando</option>
+<option value="qualificado">Qualificado</option>
+<option value="aguardando-assinatura">Aguardando assinatura</option>
+<option value="fechado">Fechado</option>
+<option value="perdido">Perdido</option>
+</select>
+</div>
+<p class="erro hidden" id="panelErro"></p>
+<div id="leads"><p class="small">Carregando…</p></div>
+</section>
+</main>
+
+<script>
+const API='CONFIGURE_AQUI';
+const KEY='CONFIGURE_AQUI';
+const VAPID_PUBLIC='CONFIGURE_AQUI';
+const $=id=>document.getElementById(id);
+const BENEFITS={salario_maternidade:'Salário-maternidade',bpc_loas:'BPC/LOAS',aposentadoria:'Aposentadoria',restituicao_inss:'Restituição INSS acima do teto',outro:'Outro'};
+const STAGES={novo:'Novo',aguardando:'Aguardando',qualificado:'Qualificado','aguardando-assinatura':'Aguardando assinatura',fechado:'Fechado',perdido:'Perdido'};
+let session=null, leads=[];
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(el,msg){el.textContent=msg;el.classList.remove('hidden')}
+function hide(el){el.classList.add('hidden')}
+
+async function authFetch(path,body){
+  const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(body)});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(data.msg||data.error_description||data.message||'Não consegui agora. Tente de novo.');
+  return data;
+}
+function saveSession(s){session=s;localStorage.setItem('leads-beninha-session',JSON.stringify({access_token:s.access_token,refresh_token:s.refresh_token,expires_at:Date.now()+(s.expires_in||3600)*1000}))}
+function clearSession(){session=null;localStorage.removeItem('leads-beninha-session')}
+
+async function restoreSession(){
+  try{
+    const raw=localStorage.getItem('leads-beninha-session'); if(!raw) return false;
+    const s=JSON.parse(raw);
+    if(s.expires_at>Date.now()+60000){session=s;return true}
+    const fresh=await authFetch('/auth/v1/token?grant_type=refresh_token',{refresh_token:s.refresh_token});
+    saveSession(fresh); return true;
+  }catch(_){clearSession();return false}
+}
+
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault(); hide($('loginErro')); hide($('loginOk'));
+  $('btnEntrar').disabled=true; $('btnEntrar').textContent='Entrando…';
+  try{
+    const s=await authFetch('/auth/v1/token?grant_type=password',{email:$('email').value.trim(),password:$('senha').value});
+    saveSession(s); await openPanel();
+  }catch(err){
+    show($('loginErro'),/invalid/i.test(err.message)?'E-mail ou senha não conferem. Se é seu primeiro acesso, toque em “criar minha senha”.':err.message);
+  }finally{$('btnEntrar').disabled=false;$('btnEntrar').textContent='Entrar'}
+});
+$('btnPrimeiro').addEventListener('click',async ()=>{
+  hide($('loginErro')); hide($('loginOk'));
+  if(!$('senha').value||$('senha').value.length<6){show($('loginErro'),'Escreva uma senha com pelo menos 6 caracteres e toque de novo.');return}
+  $('btnPrimeiro').disabled=true;
+  try{
+    const s=await authFetch('/auth/v1/signup',{email:$('email').value.trim(),password:$('senha').value});
+    if(s.access_token){saveSession(s);await openPanel()}
+    else show($('loginOk'),'Quase lá! Enviamos um e-mail de confirmação para você. Toque no link dele e depois volte aqui para entrar.');
+  }catch(err){
+    show($('loginErro'),/already|registered|exists/i.test(err.message)?'Esse e-mail já tem conta. Toque em Entrar, ou em “Esqueci minha senha”.':err.message);
+  }finally{$('btnPrimeiro').disabled=false}
+});
+$('btnEsqueci').addEventListener('click',async ()=>{
+  hide($('loginErro')); hide($('loginOk'));
+  try{
+    await authFetch('/auth/v1/recover',{email:$('email').value.trim()});
+    show($('loginOk'),'Se esse e-mail tiver conta, enviamos o link para criar uma senha nova.');
+  }catch(err){show($('loginErro'),err.message)}
+});
+$('btnSair').addEventListener('click',()=>{clearSession();$('panel').classList.add('hidden');$('loginBox').classList.remove('hidden')});
+$('btnRefresh').addEventListener('click',loadLeads);
+$('busca').addEventListener('input',render);
+$('filtroEtapa').addEventListener('change',render);
+
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('btnInstall').classList.remove('hidden')});
+$('btnInstall').addEventListener('click',async ()=>{
+  if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('btnInstall').classList.add('hidden')}
+  else $('installHint').classList.remove('hidden');
+});
+
+async function openPanel(){
+  $('loginBox').classList.add('hidden'); $('panel').classList.remove('hidden');
+  if(!installPrompt && !window.matchMedia('(display-mode: standalone)').matches) $('installHint').classList.remove('hidden');
+  refreshNotifyState();
+  await loadLeads();
+}
+
+// --- Notificações de lead novo (Web Push) ---
+function urlB64ToBytes(s){
+  const pad='='.repeat((4-s.length%4)%4);
+  const raw=atob((s+pad).replace(/-/g,'+').replace(/_/g,'/'));
+  return Uint8Array.from(raw,c=>c.charCodeAt(0));
+}
+async function currentSubscription(){
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)) return null;
+  const reg=await navigator.serviceWorker.ready;
+  return reg.pushManager.getSubscription();
+}
+async function saveSubscription(sub){
+  const r=await fetch(API+'/rest/v1/push_subscriptions?on_conflict=endpoint',{
+    method:'POST',
+    headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+session.access_token,
+      Prefer:'resolution=merge-duplicates,return=minimal'},
+    body:JSON.stringify({endpoint:sub.endpoint,subscription:sub.toJSON()})});
+  if(!r.ok) throw new Error('Não consegui guardar a inscrição agora.');
+}
+async function refreshNotifyState(){
+  const btn=$('btnNotify');
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
+    btn.textContent='🔔 Notificações não disponíveis neste aparelho'; btn.disabled=true; return;
+  }
+  if(Notification.permission==='denied'){
+    btn.textContent='🔔 Notificações bloqueadas — libere nas configurações do app'; btn.disabled=true; return;
+  }
+  try{
+    const sub=await currentSubscription();
+    if(sub&&Notification.permission==='granted'){
+      btn.textContent='🔔 Notificações ativadas ✓'; btn.disabled=true;
+      saveSubscription(sub).catch(()=>{}); // mantém a inscrição fresca no banco
+    }
+  }catch(_){}
+}
+$('btnNotify').addEventListener('click',async ()=>{
+  const btn=$('btnNotify'); hide($('notifyMsg'));
+  btn.disabled=true; btn.textContent='🔔 Ativando…';
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted') throw new Error('Permissão não concedida. Toque em “Permitir” quando o celular perguntar.');
+    const reg=await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToBytes(VAPID_PUBLIC)});
+    await saveSubscription(sub);
+    btn.textContent='🔔 Notificações ativadas ✓';
+    show($('notifyMsg'),'Pronto! Quando um lead novo preencher a captação, seu celular avisa aqui. A notificação mostra só o benefício, sem nome nem telefone.');
+    $('notifyMsg').className='small ok';
+  }catch(err){
+    btn.disabled=false; btn.textContent='🔔 Ativar notificações de lead novo';
+    show($('notifyMsg'),err.message||'Não consegui ativar agora. Tente de novo.');
+    $('notifyMsg').className='small erro';
+  }
+});
+async function loadLeads(){
+  hide($('panelErro'));
+  try{
+    const r=await fetch(API+'/rest/v1/leads?select=id,full_name,whatsapp,benefit,due_date,note,status,origin,created_at&order=created_at.desc',
+      {headers:{apikey:KEY,Authorization:'Bearer '+session.access_token}});
+    if(r.status===401){clearSession();$('panel').classList.add('hidden');$('loginBox').classList.remove('hidden');show($('loginErro'),'Sua sessão venceu. Entre de novo, por favor.');return}
+    if(!r.ok) throw new Error('Não consegui carregar os leads agora.');
+    leads=await r.json(); render();
+  }catch(err){show($('panelErro'),err.message)}
+}
+function daysUntil(dateStr){
+  const today=new Date(); today.setHours(0,0,0,0);
+  const d=new Date(dateStr+'T00:00:00');
+  return Math.round((d-today)/86400000);
+}
+function fmtPhone(w){const d=String(w||'').replace(/\D/g,'');return d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d}
+function fmtDate(s){return s?new Date(s).toLocaleDateString('pt-BR'):''}
+function alertBadge(l){
+  if(!l.due_date||l.status==='fechado'||l.status==='perdido') return '';
+  const d=daysUntil(l.due_date);
+  if(d<0) return `<span class="badge b-urgent">Parto previsto há ${-d} dia${-d===1?'':'s'} — conferir se nasceu</span>`;
+  if(d>30) return '';
+  const cls=d<=7?'b-urgent':(d<=15?'b-soon':'b-alert');
+  return `<span class="badge ${cls}">${d===0?'Parto previsto para hoje':'Parto em '+d+' dia'+(d===1?'':'s')}</span>`;
+}
+function leadCard(l){
+  const phone=String(l.whatsapp||'').replace(/\D/g,'');
+  const first=esc(String(l.full_name||'').split(' ')[0]);
+  const msg=encodeURIComponent(`Olá, ${String(l.full_name||'').split(' ')[0]}! Aqui é a Dra. Vanessa. Recebi seu cadastro sobre ${BENEFITS[l.benefit]||'seu benefício'} e vim conversar com você.`);
+  const stageOptions=Object.entries(STAGES).map(([v,t])=>`<option value="${v}"${l.status===v?' selected':''}>${t}</option>`).join('');
+  return `<article class="lead">
+    <h3>${esc(l.full_name)}</h3>
+    <span class="badge b-benefit">${esc(BENEFITS[l.benefit]||l.benefit)}</span>${alertBadge(l)}
+    <p class="meta">📱 ${esc(fmtPhone(l.whatsapp))}<br>
+    ${l.due_date?`🤰 Parto previsto: ${fmtDate(l.due_date+'T00:00:00')}<br>`:''}
+    ${l.note?`📝 ${esc(l.note)}<br>`:''}
+    Chegou em ${fmtDate(l.created_at)} · ${esc(l.origin||'captação')}</p>
+    <div class="actions">
+      <select data-stage="${l.id}" aria-label="Etapa de ${first}">${stageOptions}</select>
+      ${phone.length>=10?`<a class="wa" href="https://wa.me/55${phone}?text=${msg}" target="_blank" rel="noopener">WhatsApp</a>`:'<span class="small">Sem WhatsApp válido</span>'}
+    </div></article>`;
+}
+function render(){
+  const q=$('busca').value.trim().toLowerCase(), stage=$('filtroEtapa').value;
+  const alerts=leads.filter(l=>l.due_date&&l.status!=='fechado'&&l.status!=='perdido'&&daysUntil(l.due_date)<=30)
+    .sort((a,b)=>a.due_date.localeCompare(b.due_date));
+  $('alertCount').textContent=alerts.length?`(${alerts.length})`:'';
+  $('alerts').innerHTML=alerts.length?alerts.map(leadCard).join(''):'<p class="small">Nenhum parto nos próximos 30 dias.</p>';
+  const list=leads.filter(l=>(!stage||l.status===stage)&&(!q||l.full_name.toLowerCase().includes(q)||String(l.whatsapp).includes(q.replace(/\D/g,''))));
+  $('leadCount').textContent=`(${list.length})`;
+  $('leads').innerHTML=list.length?list.map(leadCard).join('')
+    :'<p class="small">Nenhum lead por aqui ainda. Quando alguém preencher a página de captação, aparece nesta lista.</p>';
+  document.querySelectorAll('[data-stage]').forEach(sel=>sel.addEventListener('change',()=>changeStage(sel.dataset.stage,sel.value,sel)));
+}
+async function changeStage(id,status,sel){
+  sel.disabled=true;
+  try{
+    const r=await fetch(API+'/rest/v1/leads?id=eq.'+encodeURIComponent(id),
+      {method:'PATCH',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+session.access_token,Prefer:'return=minimal'},
+       body:JSON.stringify({status})});
+    if(!r.ok) throw new Error('Não consegui mudar a etapa agora.');
+    const l=leads.find(x=>x.id===id); if(l) l.status=status;
+    render();
+  }catch(err){show($('panelErro'),err.message);sel.disabled=false}
+}
+
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+restoreSession().then(ok=>{if(ok) openPanel()});
+</script>
+</body>
+</html>

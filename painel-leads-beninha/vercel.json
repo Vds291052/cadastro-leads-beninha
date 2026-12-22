@@ -1,0 +1,1 @@
+{"headers":[{"headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"},{"key":"Referrer-Policy","value":"no-referrer"}],"source":"/(.*)"},{"headers":[{"key":"Cache-Control","value":"no-cache"}],"source":"/sw.js"},{"headers":[{"key":"Content-Type","value":"application/manifest+json"}],"source":"/manifest.webmanifest"}]}
